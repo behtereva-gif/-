@@ -678,182 +678,741 @@ def forced_return_expand() -> dict[str, Any]:
 
 
 def voluntary_exchange_expand() -> dict[str, Any]:
-    note = {
-        "type": "panel",
-        "attrs": {"panelType": "note"},
+    # Exact ADF copy of Confluence page 5397480202 expand "Добровольный обмен".
+    # localId fields are omitted as auto-metadata.
+    return {
+        "type": "expand",
+        "attrs": {"title": "Добровольный обмен"},
+        "marks": [{"type": "breakout", "attrs": {"mode": "wide", "width": 760}}],
         "content": [
-            P(T("Нельзя делать ручной обмен", [{"type": "strong"}]), T(", применяем "), T("ПОД.", [{"type": "strong"}])),
-            P(
-                T(
-                    "Применение ручной маски при обмене или возврате авиабилетов/ЭМД при отсутствии оснований для ее применения: 5000 руб за каждый авиабилет/ЭМД. Согласование ручной маски — ",
-                ),
-                mail("gds@flypobeda.ru"),
-            ),
+            {
+                "type": "panel",
+                "attrs": {"panelType": "note"},
+                "content": [
+                    {
+                        "type": "paragraph",
+                        "content": [
+                            {"text": "Нельзя делать ручной обмен", "type": "text", "marks": [{"type": "strong"}]},
+                            {"text": ", применяем ", "type": "text"},
+                            {"text": "ПОД.", "type": "text", "marks": [{"type": "strong"}]},
+                        ],
+                    },
+                    {
+                        "type": "paragraph",
+                        "content": [
+                            {
+                                "text": "Применение ручной маски при обмене или возврате авиабилетов/ЭМД при отсутствии оснований для ее применения: 5000 руб за каждый авиабилет/ЭМД. Если требуется использование ручной макси (автоматически не проходит), то это нужно согласовать с ",
+                                "type": "text",
+                            },
+                            {
+                                "text": "gds@flypobeda.ru",
+                                "type": "text",
+                                "marks": [
+                                    {"type": "underline"},
+                                    {"type": "link", "attrs": {"href": "mailto:gds@flypobeda.ru"}},
+                                ],
+                            },
+                        ],
+                    },
+                ],
+            },
+            {
+                "type": "table",
+                "attrs": {"layout": "default", "width": 760},
+                "content": [
+                    {
+                        "type": "tableRow",
+                        "content": [
+                            {
+                                "type": "tableHeader",
+                                "attrs": {
+                                    "colspan": 1,
+                                    "background": "var(--ds-background-accent-gray-subtlest,#f1f2f4)",
+                                    "rowspan": 1,
+                                    "colwidth": [129],
+                                },
+                                "content": [
+                                    {
+                                        "type": "paragraph",
+                                        "content": [{"text": "Неявка", "type": "text", "marks": [{"type": "strong"}]}],
+                                    }
+                                ],
+                            },
+                            {
+                                "type": "tableCell",
+                                "attrs": {
+                                    "colspan": 1,
+                                    "background": "var(--ds-surface,#fff)",
+                                    "rowspan": 1,
+                                    "colwidth": [601],
+                                },
+                                "content": [
+                                    {
+                                        "type": "paragraph",
+                                        "content": [
+                                            {
+                                                "text": "Неявка — окончание регистрации; как правило, это 40 минут до вылета.",
+                                                "type": "text",
+                                            }
+                                        ],
+                                    }
+                                ],
+                            },
+                        ],
+                    },
+                    {
+                        "type": "tableRow",
+                        "content": [
+                            {
+                                "type": "tableHeader",
+                                "attrs": {
+                                    "colspan": 1,
+                                    "background": "var(--ds-background-accent-gray-subtlest,#f1f2f4)",
+                                    "rowspan": 3,
+                                    "colwidth": [129],
+                                },
+                                "content": [
+                                    {
+                                        "type": "paragraph",
+                                        "content": [{"text": "Штраф", "type": "text", "marks": [{"type": "strong"}]}],
+                                    }
+                                ],
+                            },
+                            {
+                                "type": "tableCell",
+                                "attrs": {
+                                    "colspan": 1,
+                                    "background": "var(--ds-surface,#fff)",
+                                    "rowspan": 1,
+                                    "colwidth": [601],
+                                },
+                                "content": [
+                                    {
+                                        "type": "paragraph",
+                                        "content": [{"text": "Штраф за каждый изменяемый сегмент.", "type": "text"}],
+                                    },
+                                    {
+                                        "type": "paragraph",
+                                        "content": [
+                                            {"text": "Обмен возможен только в брони ", "type": "text"},
+                                            {
+                                                "text": "с подтвержденными сегментами. ",
+                                                "type": "text",
+                                                "marks": [{"type": "strong"}],
+                                            },
+                                            {
+                                                "text": "Если места сняты (вне зависимости более 48 часов или нет) обмен запрещен.",
+                                                "type": "text",
+                                            },
+                                        ],
+                                    },
+                                ],
+                            },
+                        ],
+                    },
+                    {
+                        "type": "tableRow",
+                        "content": [
+                            {
+                                "type": "tableCell",
+                                "attrs": {
+                                    "colspan": 1,
+                                    "background": "var(--ds-surface,#fff)",
+                                    "rowspan": 1,
+                                    "colwidth": [601],
+                                },
+                                "content": [
+                                    {
+                                        "type": "paragraph",
+                                        "content": [
+                                            {
+                                                "text": "Если выполняется добровольный обмен билета, к которому есть ассоциированный ЭМД, то необходимо сначала выполнить добровольный обмен билета, а затем вынужденный обмен ЭМД.",
+                                                "type": "text",
+                                                "marks": [{"type": "strong"}],
+                                            },
+                                            {"type": "hardBreak"},
+                                            {
+                                                "text": "Если на новом рейсе выбранное место в салоне ВС занято, разрешено произвести вынужденный возврат по услуге Выбор места.",
+                                                "type": "text",
+                                            },
+                                            {"type": "hardBreak"},
+                                            {
+                                                "text": "Информация обновлена в Истоке и в ИА/ДР, просим использовать в работе.",
+                                                "type": "text",
+                                            },
+                                        ],
+                                    }
+                                ],
+                            }
+                        ],
+                    },
+                    {
+                        "type": "tableRow",
+                        "content": [
+                            {
+                                "type": "tableCell",
+                                "attrs": {
+                                    "colspan": 1,
+                                    "background": "var(--ds-surface,#fff)",
+                                    "rowspan": 1,
+                                    "colwidth": [601],
+                                },
+                                "content": [
+                                    {
+                                        "type": "paragraph",
+                                        "content": [
+                                            {
+                                                "text": "Добровольный обмен частично использованного билета в Сирене и НДС возможен, не позднее 24ч до вылета по возвращаемому сегменту. ",
+                                                "type": "text",
+                                            }
+                                        ],
+                                    }
+                                ],
+                            }
+                        ],
+                    },
+                    {
+                        "type": "tableRow",
+                        "content": [
+                            {
+                                "type": "tableHeader",
+                                "attrs": {
+                                    "colspan": 1,
+                                    "background": "var(--ds-background-accent-gray-subtlest,#f1f2f4)",
+                                    "rowspan": 1,
+                                    "colwidth": [129],
+                                },
+                                "content": [
+                                    {
+                                        "type": "paragraph",
+                                        "content": [{"text": "Тариф и таксы", "type": "text", "marks": [{"type": "strong"}]}],
+                                    }
+                                ],
+                            },
+                            {
+                                "type": "tableCell",
+                                "attrs": {
+                                    "colspan": 1,
+                                    "background": "var(--ds-surface,#fff)",
+                                    "rowspan": 1,
+                                    "colwidth": [601],
+                                },
+                                "content": [
+                                    {
+                                        "type": "paragraph",
+                                        "content": [
+                                            {
+                                                "text": "Если тариф одинаковый, но понизился эквивалент, то берём класс бронирования выше. Если есть RBD ниже, но тариф выше на каждом из меняемых участков, то такой обмен можно производить. (#",
+                                                "type": "text",
+                                            },
+                                            {
+                                                "text": "2232336",
+                                                "type": "text",
+                                                "marks": [
+                                                    {"type": "underline"},
+                                                    {"type": "link", "attrs": {"href": "https://aviasales.freshdesk.com/a/tickets/2232336"}},
+                                                ],
+                                            },
+                                            {"text": ")", "type": "text"},
+                                        ],
+                                    }
+                                ],
+                            },
+                        ],
+                    },
+                    {
+                        "type": "tableRow",
+                        "content": [
+                            {
+                                "type": "tableHeader",
+                                "attrs": {
+                                    "colspan": 1,
+                                    "background": "var(--ds-background-accent-gray-subtlest,#f1f2f4)",
+                                    "rowspan": 1,
+                                    "colwidth": [129],
+                                },
+                                "content": [
+                                    {
+                                        "type": "paragraph",
+                                        "content": [{"text": "Рерутинг", "type": "text", "marks": [{"type": "strong"}]}],
+                                    }
+                                ],
+                            },
+                            {
+                                "type": "tableCell",
+                                "attrs": {
+                                    "colspan": 1,
+                                    "background": "var(--ds-surface,#fff)",
+                                    "rowspan": 1,
+                                    "colwidth": [601],
+                                },
+                                "content": [
+                                    {
+                                        "type": "paragraph",
+                                        "content": [
+                                            {"text": "В случае ", "type": "text"},
+                                            {"text": "изменения маршрута", "type": "text", "marks": [{"type": "underline"}]},
+                                            {
+                                                "text": " по тарифу «Максимум» взимается как штраф за обмен, так и разница по тарифу.",
+                                                "type": "text",
+                                            },
+                                        ],
+                                    },
+                                    {
+                                        "type": "paragraph",
+                                        "content": [
+                                            {
+                                                "text": "МВЛ на ВВЛ менять можно. Новый тариф ВВЛ должен быть не ниже эквивалента в рублях первоначального билета. При обмене можно менять кол-во полетных сегментов.",
+                                                "type": "text",
+                                            }
+                                        ],
+                                    },
+                                    {
+                                        "type": "paragraph",
+                                        "content": [
+                                            {"text": "При обмене можно менять кол-во полетных сегментов.", "type": "text"},
+                                            {"type": "hardBreak"},
+                                            {"text": "Можно менять RT на OW. Новый тариф — равен или выше старого.", "type": "text"},
+                                        ],
+                                    },
+                                ],
+                            },
+                        ],
+                    },
+                    {
+                        "type": "tableRow",
+                        "content": [
+                            {
+                                "type": "tableHeader",
+                                "attrs": {
+                                    "colspan": 1,
+                                    "background": "var(--ds-background-accent-gray-subtlest,#f1f2f4)",
+                                    "rowspan": 1,
+                                    "colwidth": [129],
+                                },
+                                "content": [
+                                    {
+                                        "type": "paragraph",
+                                        "content": [{"text": "Апгрейд/даунгрейд", "type": "text", "marks": [{"type": "strong"}]}],
+                                    }
+                                ],
+                            },
+                            {
+                                "type": "tableCell",
+                                "attrs": {
+                                    "colspan": 1,
+                                    "background": "var(--ds-surface,#fff)",
+                                    "rowspan": 1,
+                                    "colwidth": [601],
+                                },
+                                "content": [{"type": "paragraph"}],
+                            },
+                        ],
+                    },
+                    {
+                        "type": "tableRow",
+                        "content": [
+                            {
+                                "type": "tableHeader",
+                                "attrs": {
+                                    "colspan": 1,
+                                    "background": "var(--ds-background-accent-gray-subtlest,#f1f2f4)",
+                                    "rowspan": 1,
+                                    "colwidth": [129],
+                                },
+                                "content": [
+                                    {
+                                        "type": "paragraph",
+                                        "content": [{"text": "Специфика", "type": "text", "marks": [{"type": "strong"}]}],
+                                    }
+                                ],
+                            },
+                            {
+                                "type": "tableCell",
+                                "attrs": {
+                                    "colspan": 1,
+                                    "background": "var(--ds-surface,#fff)",
+                                    "rowspan": 1,
+                                    "colwidth": [601],
+                                },
+                                "content": [
+                                    {
+                                        "type": "paragraph",
+                                        "content": [
+                                            {"text": "ООО «Авиакомпания «Победа» обращает ваше внимание на то, что с ", "type": "text"},
+                                            {"text": "30.10.25", "type": "text", "marks": [{"type": "strong"}]},
+                                            {"text": " внесены изменения в части тарифов и сборов при продаже билетов на бланке СПД СВВТ: ", "type": "text"},
+                                            {"text": "сбор YR заменен на сбор SA", "type": "text", "marks": [{"type": "strong"}]},
+                                            {"text": ", ", "type": "text"},
+                                            {"text": "изменены применяемые коды тарифа", "type": "text", "marks": [{"type": "strong"}]},
+                                            {"text": ": код тарифа содержит суффикс – AG.", "type": "text"},
+                                        ],
+                                    },
+                                    {
+                                        "type": "paragraph",
+                                        "content": [
+                                            {
+                                                "text": "Данные изменения могут влиять на возможность автоматического добровольного обмена согласно УПТ для билетов оформленных до 30.10.25. ",
+                                                "type": "text",
+                                            },
+                                            {"text": "Разрешаем ", "type": "text", "marks": [{"type": "strong"}]},
+                                            {"text": "только в данных случаях", "type": "text", "marks": [{"type": "underline"}, {"type": "strong"}]},
+                                            {"text": " использовать ручные операции для обмена (запрос ПОРФ) и оставлять комментарий в свободной форме с ссылкой на данную телеграмму.", "type": "text", "marks": [{"type": "strong"}]},
+                                        ],
+                                    },
+                                ],
+                            },
+                        ],
+                    },
+                ],
+            },
         ],
     }
-    tbl = table_2col(
-        [
-            (
-                "Неявка",
-                [P(T("Неявка — окончание регистрации; как правило, 40 минут до вылета."))],
-            ),
-            (
-                "Штраф",
-                [
-                    P(T("Штраф за каждый изменяемый сегмент.")),
-                    P(
-                        T(
-                            "Обмен только при подтверждённых сегментах. Если места сняты — обмен запрещён.",
-                            [{"type": "strong"}],
-                        ),
-                    ),
-                ],
-            ),
-            (
-                "ЭМД",
-                [
-                    P(
-                        T(
-                            "Сначала добровольный обмен билета, затем вынужденный обмен связанного ЭМД. Если место на новом рейсе занято — вынужденный возврат услуги «Выбор места». Информация в Истоке и ИА/ДР.",
-                            [{"type": "strong"}],
-                        ),
-                    ),
-                ],
-            ),
-            (
-                "Частично исп.",
-                [
-                    P(
-                        T(
-                            "Добровольный обмен частично использованного билета в Сирене и NDC — не позднее 24 ч до вылета по возвращаемому сегменту."
-                        )
-                    ),
-                ],
-            ),
-            (
-                "Тариф и таксы",
-                [
-                    P(
-                        T("Одинаковый тариф, но ниже эквивалент — класс выше. RBD ниже при более высоком тарифе на каждом участке — обмен возможен. Тикет: "),
-                        link("https://aviasales.freshdesk.com/a/tickets/2232336", "#2232336"),
-                        T("."),
-                    ),
-                ],
-            ),
-            (
-                "Рерутинг",
-                [
-                    P(
-                        T(
-                            "Смена маршрута по «Максимуму»: штраф за обмен + разница тарифа. МВЛ↔ВВЛ — новый тариф ВВЛ не ниже рублёвого эквивалента. Можно менять число сегментов, RT→OW; новый тариф ≥ старого."
-                        )
-                    ),
-                ],
-            ),
-            (
-                "Специфика",
-                [
-                    P(
-                        T("С 30.10.25: YR→SA, коды тарифа с суффиксом AG. Для билетов до 30.10.25 автоматический ДО может ломаться — "),
-                        T("только в случаях из телеграммы", [{"type": "strong"}, {"type": "underline"}]),
-                        T(" ручной обмен (ПОРФ) с комментарием и ссылкой на телеграмму."),
-                    ),
-                ],
-            ),
-        ]
-    )
-    return expand("Добровольный обмен", [note, tbl])
 
 
 def forced_exchange_expand() -> dict[str, Any]:
-    note = {
-        "type": "panel",
-        "attrs": {"panelType": "note"},
+    # Exact ADF copy of Confluence page 5397480202 expand "Вынужденный обмен".
+    # localId fields are omitted as auto-metadata.
+    return {
+        "type": "expand",
+        "attrs": {"title": "Вынужденный обмен"},
+        "marks": [{"type": "breakout", "attrs": {"mode": "full-width", "width": 760}}],
         "content": [
-            P(T("Нельзя делать ручной обмен", [{"type": "strong"}]), T(", применяем "), T("ПОВ.", [{"type": "strong"}])),
-            P(
-                T(
-                    "Применение ручной маски при обмене или возврате авиабилетов/ЭМД при отсутствии оснований: 5 000 ₽ за билет/ЭМД. Согласование — ",
-                ),
-                mail("gds@flypobeda.ru"),
-            ),
+            {
+                "type": "panel",
+                "attrs": {"panelType": "note"},
+                "content": [
+                    {
+                        "type": "paragraph",
+                        "content": [
+                            {"text": "Нельзя делать ручной обмен", "type": "text", "marks": [{"type": "strong"}]},
+                            {"text": ", применяем ", "type": "text"},
+                            {"text": "ПОВ.", "type": "text", "marks": [{"type": "strong"}]},
+                        ],
+                    },
+                    {
+                        "type": "paragraph",
+                        "content": [
+                            {
+                                "text": "Применение ручной маски при обмене или возврате авиабилетов/ЭМД при отсутствии оснований для ее применения: 5 000 рублей за каждый авиабилет/ЭМД. Если требуется использование ручной макси (автоматически не проходит), то это нужно согласовать с ",
+                                "type": "text",
+                            },
+                            {
+                                "text": "gds@flypobeda.ru",
+                                "type": "text",
+                                "marks": [
+                                    {"type": "underline"},
+                                    {"type": "link", "attrs": {"href": "mailto:gds@flypobeda.ru"}},
+                                ],
+                            },
+                        ],
+                    },
+                ],
+            },
+            {
+                "type": "panel",
+                "attrs": {"panelType": "info"},
+                "content": [
+                    {
+                        "type": "paragraph",
+                        "content": [{"text": "VOID EMD доступен до конца суток, не 30 минут как билет. ", "type": "text"}],
+                    }
+                ],
+            },
+            {
+                "type": "panel",
+                "attrs": {"panelType": "warning"},
+                "content": [
+                    {
+                        "type": "paragraph",
+                        "content": [
+                            {"text": "С 1 марта 2026 года признак ВВ появляется в брони при задержке от 30 минут (", "type": "text"},
+                            {
+                                "text": "пруф",
+                                "type": "text",
+                                "marks": [{"type": "link", "attrs": {"href": "https://aviasales.freshdesk.com/a/tickets/3256063"}}],
+                            },
+                            {"text": ")", "type": "text"},
+                        ],
+                    }
+                ],
+            },
+            {
+                "type": "table",
+                "attrs": {"layout": "default", "width": 760},
+                "content": [
+                    {
+                        "type": "tableRow",
+                        "content": [
+                            {
+                                "type": "tableHeader",
+                                "attrs": {
+                                    "colspan": 1,
+                                    "background": "var(--ds-background-accent-gray-subtlest,#f1f2f4)",
+                                    "rowspan": 1,
+                                    "colwidth": [122],
+                                },
+                                "content": [
+                                    {
+                                        "type": "paragraph",
+                                        "content": [{"text": "Неявка", "type": "text", "marks": [{"type": "strong"}]}],
+                                    }
+                                ],
+                            },
+                            {
+                                "type": "tableCell",
+                                "attrs": {
+                                    "colspan": 1,
+                                    "background": "var(--ds-surface,#fff)",
+                                    "rowspan": 1,
+                                    "colwidth": [608],
+                                },
+                                "content": [
+                                    {
+                                        "type": "paragraph",
+                                        "content": [
+                                            {"text": "Неявка — окончание регистрации; как правило, это 40 минут до вылета.", "type": "text"}
+                                        ],
+                                    }
+                                ],
+                            },
+                        ],
+                    },
+                    {
+                        "type": "tableRow",
+                        "content": [
+                            {
+                                "type": "tableHeader",
+                                "attrs": {
+                                    "colspan": 1,
+                                    "background": "var(--ds-background-accent-gray-subtlest,#f1f2f4)",
+                                    "rowspan": 1,
+                                    "colwidth": [122],
+                                },
+                                "content": [
+                                    {
+                                        "type": "paragraph",
+                                        "content": [{"text": "Время переноса", "type": "text", "marks": [{"type": "strong"}]}],
+                                    }
+                                ],
+                            },
+                            {
+                                "type": "tableCell",
+                                "attrs": {
+                                    "colspan": 1,
+                                    "background": "var(--ds-surface,#fff)",
+                                    "rowspan": 1,
+                                    "colwidth": [608],
+                                },
+                                "content": [
+                                    {
+                                        "type": "paragraph",
+                                        "content": [
+                                            {"text": "Вынужденные обмены производятся ", "type": "text"},
+                                            {"text": "когда на сегментах есть ВВ", "type": "text", "marks": [{"type": "strong"}]},
+                                            {
+                                                "text": " (или нарушена стыковка с рейсом ДР или СУ (в рамках соглашения М1). Если изменения затрагивают один сегмент в бронировании, допускается вынужденный обмен и по другим сегментам. ",
+                                                "type": "text",
+                                            },
+                                        ],
+                                    },
+                                    {
+                                        "type": "paragraph",
+                                        "content": [
+                                            {
+                                                "text": "Для бронирований, оформленных в рамках соглашения М1 (признак такой перевозки — туркод 99А) со стыковкой с рейсами под кодом СУ — в случае изменения времени, задержки или отмены рейса — как ДР, так и СУ — допускается вынужденный обмен билета. ",
+                                                "type": "text",
+                                            }
+                                        ],
+                                    },
+                                    {
+                                        "type": "paragraph",
+                                        "content": [
+                                            {
+                                                "text": "Вынужденный обмен производится по правилам того перевозчика, на чьем стоке оформлен билет. Если перевозчиком предложена альтернативная перевозка, необходимо проверить билет, если он не был ревалидирован перевозчиком на новые данные, то агенту необходимо переоформить билет, если клиент согласен с новым маршрутом/датой/временем.",
+                                                "type": "text",
+                                            },
+                                            {"type": "hardBreak"},
+                                            {
+                                                "text": "Если вынужденный обмен в NDC со статусом сегмента УН недоступен – вы можете присылать запросы на ВО на почту а/к.",
+                                                "type": "text",
+                                                "marks": [{"type": "strong"}],
+                                            },
+                                            {"type": "hardBreak"},
+                                            {"type": "hardBreak"},
+                                            {"text": "Для NDC:", "type": "text", "marks": [{"type": "underline"}]},
+                                            {"type": "hardBreak"},
+                                            {
+                                                "text": "Если пассажир воспользовался рейсом, по которому были изменения, то по другим сегментам нельзя ВО (если по ним нет изменений)",
+                                                "type": "text",
+                                                "marks": [{"type": "strong"}],
+                                            },
+                                        ],
+                                    },
+                                    {
+                                        "type": "paragraph",
+                                        "content": [
+                                            {"text": "В брони с сегментом в статусе ", "type": "text", "marks": [{"type": "underline"}]},
+                                            {"text": "UN", "type": "text", "marks": [{"type": "underline"}, {"type": "strong"}]},
+                                            {"text": " можно проводить вынужденный обмен", "type": "text", "marks": [{"type": "underline"}]},
+                                        ],
+                                    },
+                                    {
+                                        "type": "panel",
+                                        "attrs": {"panelType": "info"},
+                                        "content": [
+                                            {
+                                                "type": "paragraph",
+                                                "content": [
+                                                    {
+                                                        "text": "В брони со снятыми местами обмен не разрешается",
+                                                        "type": "text",
+                                                        "marks": [{"type": "strong"}],
+                                                    },
+                                                    {
+                                                        "text": ", в этом случае необходимо проводить вынужденный возврат.",
+                                                        "type": "text",
+                                                    },
+                                                ],
+                                            }
+                                        ],
+                                    },
+                                ],
+                            },
+                        ],
+                    },
+                    {
+                        "type": "tableRow",
+                        "content": [
+                            {
+                                "type": "tableHeader",
+                                "attrs": {
+                                    "colspan": 1,
+                                    "background": "var(--ds-background-accent-gray-subtlest,#f1f2f4)",
+                                    "rowspan": 1,
+                                    "colwidth": [122],
+                                },
+                                "content": [
+                                    {
+                                        "type": "paragraph",
+                                        "content": [{"text": "Период обмена", "type": "text", "marks": [{"type": "strong"}]}],
+                                    }
+                                ],
+                            },
+                            {
+                                "type": "tableCell",
+                                "attrs": {
+                                    "colspan": 1,
+                                    "background": "var(--ds-surface,#fff)",
+                                    "rowspan": 1,
+                                    "colwidth": [608],
+                                },
+                                "content": [
+                                    {
+                                        "type": "paragraph",
+                                        "content": [{"text": "Допускается менять дату в пределах ±7 дней от оригинальной даты вылета.", "type": "text"}],
+                                    }
+                                ],
+                            },
+                        ],
+                    },
+                    {
+                        "type": "tableRow",
+                        "content": [
+                            {
+                                "type": "tableHeader",
+                                "attrs": {
+                                    "colspan": 1,
+                                    "background": "var(--ds-background-accent-gray-subtlest,#f1f2f4)",
+                                    "rowspan": 1,
+                                    "colwidth": [122],
+                                },
+                                "content": [
+                                    {
+                                        "type": "paragraph",
+                                        "content": [{"text": "RBD", "type": "text", "marks": [{"type": "strong"}]}],
+                                    }
+                                ],
+                            },
+                            {
+                                "type": "tableCell",
+                                "attrs": {
+                                    "colspan": 1,
+                                    "background": "var(--ds-surface,#fff)",
+                                    "rowspan": 1,
+                                    "colwidth": [608],
+                                },
+                                "content": [
+                                    {
+                                        "type": "paragraph",
+                                        "content": [
+                                            {"text": "При ВО можно брать места в оригинальном классе бронирования или выше (понижение класса не предусмотрено). Класс F для ВО брать запрещено.", "type": "text"}
+                                        ],
+                                    }
+                                ],
+                            },
+                        ],
+                    },
+                    {
+                        "type": "tableRow",
+                        "content": [
+                            {
+                                "type": "tableHeader",
+                                "attrs": {
+                                    "colspan": 1,
+                                    "background": "var(--ds-background-accent-gray-subtlest,#f1f2f4)",
+                                    "rowspan": 2,
+                                    "colwidth": [122],
+                                },
+                                "content": [
+                                    {
+                                        "type": "paragraph",
+                                        "content": [{"text": "Рерутинг", "type": "text", "marks": [{"type": "strong"}]}],
+                                    }
+                                ],
+                            },
+                            {
+                                "type": "tableCell",
+                                "attrs": {
+                                    "colspan": 1,
+                                    "background": "var(--ds-surface,#fff)",
+                                    "rowspan": 1,
+                                    "colwidth": [608],
+                                },
+                                "content": [
+                                    {"type": "paragraph", "content": [{"text": "Не допускается изменение маршрута, если это не оговорено перевозчиком (например, в рассылке). ", "type": "text"}]}
+                                ],
+                            },
+                        ],
+                    },
+                    {
+                        "type": "tableRow",
+                        "content": [
+                            {
+                                "type": "tableCell",
+                                "attrs": {
+                                    "colspan": 1,
+                                    "background": "var(--ds-surface,#fff)",
+                                    "rowspan": 1,
+                                    "colwidth": [608],
+                                },
+                                "content": [
+                                    {
+                                        "type": "paragraph",
+                                        "content": [
+                                            {"text": "Можно вынужденно менять аэропорт вылета/ прибытия в рамках одного", "type": "text"},
+                                            {"type": "hardBreak"},
+                                            {"text": "города.", "type": "text"},
+                                        ],
+                                    }
+                                ],
+                            }
+                        ],
+                    },
+                ],
+            },
         ],
     }
-    info_void = {
-        "type": "panel",
-        "attrs": {"panelType": "info"},
-        "content": [P(T("VOID EMD доступен до конца суток (не 30 минут, как билет)."))],
-    }
-    warn = {
-        "type": "panel",
-        "attrs": {"panelType": "warning"},
-        "content": [
-            P(
-                T("С 1 марта 2026 года признак ВВ в брони при задержке от 30 минут ("),
-                link("https://aviasales.freshdesk.com/a/tickets/3256063", "пруф"),
-                T(")."),
-            ),
-        ],
-    }
-    inner_time_cell: list[dict[str, Any]] = [
-        P(
-            T("ВО при наличии ВВ на сегментах или нарушенной стыковке ДР/СУ (М1). Один затронутый сегмент — можно трогать и остальные."),
-        ),
-        P(
-            T(
-                "М1 + СУ: при изменении/задержке/отмене ДР или СУ — ВО билета. Правила стока оформления; при альтернативе перевозчика — переоформить при согласии клиента."
-            )
-        ),
-        P(
-            T(
-                "NDC: если ВО при UN недоступен — запрос на ВО на почту а/к. Если пассажир летал на изменённом рейсе — по остальным без изменений ВО нет.",
-                [{"type": "strong"}],
-            ),
-        ),
-        P(
-            T("В брони со статусом ", [{"type": "underline"}]),
-            T("UN", [{"type": "strong"}, {"type": "underline"}]),
-            T(" можно проводить вынужденный обмен.", [{"type": "underline"}]),
-        ),
-        {
-            "type": "panel",
-            "attrs": {"panelType": "info"},
-            "content": [
-                P(
-                    T("Со снятыми местами обмен не делаем", [{"type": "strong"}]),
-                    T(" — только вынужденный возврат."),
-                ),
-            ],
-        },
-    ]
-    tbl = table_2col(
-        [
-            ("Неявка", [P(T("Неявка — окончание регистрации; как правило, 40 минут до вылета."))]),
-            ("Время переноса", inner_time_cell),
-            (
-                "Период обмена",
-                [P(T("Дата вылета можно менять в пределах ±7 дней от исходной."))],
-            ),
-            (
-                "RBD",
-                [
-                    P(
-                        T(
-                            "Класс как в билете или выше; понижение не предусмотрено. Класс F для ВО не брать."
-                        )
-                    ),
-                ],
-            ),
-            (
-                "Рерутинг",
-                [
-                    P(T("Маршрут не менять, если перевозчик прямо не разрешил (рассылка и т. п.).")),
-                    P(T("Можно менять аэропорт вылета/прилёта в рамках одного города.")),
-                ],
-            ),
-        ]
-    )
-    return expand("Вынужденный обмен", [note, info_void, warn, tbl])
 
 
 def main() -> None:
