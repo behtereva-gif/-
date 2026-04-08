@@ -58,129 +58,623 @@ def expand(title: str, inner: list[dict[str, Any]]) -> dict[str, Any]:
 
 
 def forced_return_expand() -> dict[str, Any]:
-    note = {
-        "type": "panel",
-        "attrs": {"panelType": "note"},
+    # Exact ADF copy of Confluence page 5397480202 expand "Вынужденный возврат".
+    # localId fields are omitted as auto-metadata.
+    return {
+        "type": "expand",
+        "attrs": {"title": "Вынужденный возврат"},
+        "marks": [{"type": "breakout", "attrs": {"mode": "wide", "width": 760}}],
         "content": [
-            P(T("Нельзя делать ручной возврат", [{"type": "strong"}]), T(", применяем "), T("АПВ.", [{"type": "strong"}])),
-            P(
-                T(
-                    "Применение ручной маски при обмене или возврате авиабилетов/ЭМД при отсутствии оснований для ее применения: 5000 руб за каждый авиабилет/ЭМД. Если требуется использование ручной маски (автоматически не проходит), то это нужно согласовать с ",
-                ),
-                mail("gds@flypobeda.ru"),
-            ),
-            P(
-                T("При возврате в NDC Победа EMD, оформленные в а/к, автоматически возвращаются и сумма уходит пассажирам на карту оплаты."),
-            ),
+            {
+                "type": "panel",
+                "attrs": {"panelType": "note"},
+                "content": [
+                    {
+                        "type": "paragraph",
+                        "content": [
+                            {"text": "Нельзя делать ручной возврат", "type": "text", "marks": [{"type": "strong"}]},
+                            {"text": ", применяем ", "type": "text"},
+                            {"text": "АПВ.", "type": "text", "marks": [{"type": "strong"}]},
+                        ],
+                    },
+                    {
+                        "type": "paragraph",
+                        "content": [
+                            {
+                                "text": "Применение ручной маски при обмене или возврате авиабилетов/ЭМД при отсутствии оснований для ее применения: 5000 руб за каждый авиабилет/ЭМД. Если требуется использование ручной макси (автоматически не проходит), то это нужно согласовать с ",
+                                "type": "text",
+                            },
+                            {
+                                "text": "gds@flypobeda.ru",
+                                "type": "text",
+                                "marks": [
+                                    {"type": "underline"},
+                                    {"type": "link", "attrs": {"href": "mailto:gds@flypobeda.ru"}},
+                                ],
+                            },
+                        ],
+                    },
+                    {
+                        "type": "paragraph",
+                        "content": [
+                            {
+                                "text": "Привозврате в NDC Победа, EMD оформленные в а/к автоматически возвращаются и сумма уходит пассажирам на карту оплаты.",
+                                "type": "text",
+                            }
+                        ],
+                    },
+                ],
+            },
+            {
+                "type": "panel",
+                "attrs": {"panelType": "warning"},
+                "content": [
+                    {
+                        "type": "paragraph",
+                        "content": [
+                            {
+                                "text": "С 1 марта 2026 года признак ВВ появляется в брони при задержке от 30 минут (",
+                                "type": "text",
+                            },
+                            {
+                                "text": "пруф",
+                                "type": "text",
+                                "marks": [
+                                    {
+                                        "type": "link",
+                                        "attrs": {"href": "https://aviasales.freshdesk.com/a/tickets/3256063"},
+                                    }
+                                ],
+                            },
+                            {"text": ")", "type": "text"},
+                        ],
+                    }
+                ],
+            },
+            {
+                "type": "table",
+                "attrs": {"layout": "default", "width": 760},
+                "marks": [{"type": "fragment", "attrs": {}}],
+                "content": [
+                    {
+                        "type": "tableRow",
+                        "content": [
+                            {
+                                "type": "tableHeader",
+                                "attrs": {
+                                    "colspan": 1,
+                                    "background": "var(--ds-background-accent-gray-subtlest,#f1f2f4)",
+                                    "rowspan": 1,
+                                    "colwidth": [140],
+                                },
+                                "content": [
+                                    {
+                                        "type": "paragraph",
+                                        "content": [{"text": "Неявка", "type": "text", "marks": [{"type": "strong"}]}],
+                                    }
+                                ],
+                            },
+                            {
+                                "type": "tableCell",
+                                "attrs": {
+                                    "colspan": 1,
+                                    "background": "var(--ds-surface,#fff)",
+                                    "rowspan": 1,
+                                    "colwidth": [590],
+                                },
+                                "content": [
+                                    {
+                                        "type": "paragraph",
+                                        "content": [
+                                            {
+                                                "text": "Неявка — окончание регистрации; как правило, это 40 минут до вылета.",
+                                                "type": "text",
+                                            }
+                                        ],
+                                    },
+                                    {
+                                        "type": "paragraph",
+                                        "content": [
+                                            {
+                                                "text": "Сроки вынужденного отказа в случаях, предусмотренных пунктами 8.1, 8.2, 8.3 ",
+                                                "type": "text",
+                                            },
+                                            {
+                                                "text": "Правил",
+                                                "type": "text",
+                                                "marks": [
+                                                    {
+                                                        "type": "link",
+                                                        "attrs": {
+                                                            "href": "https://www.flypobeda.ru/information/transport-regulations"
+                                                        },
+                                                    }
+                                                ],
+                                            },
+                                            {
+                                                "text": " (п.8.4 Правил): до окончания регистрации на рейс, а в случае задержки рейса – до фактического отправления рейса.\u00a0",
+                                                "type": "text",
+                                            },
+                                        ],
+                                    },
+                                    {
+                                        "type": "paragraph",
+                                        "content": [
+                                            {
+                                                "text": "Если допущена неявка на рейс, то при обращении агента возврат может быть подтвержден только при предъявлении посадочного талона с пометкой о задержке рейса или справки из аэропорта о задержке рейса.",
+                                                "type": "text",
+                                            }
+                                        ],
+                                    },
+                                    {
+                                        "type": "paragraph",
+                                        "content": [
+                                            {
+                                                "text": "Если клиент не может предоставить агенту один из подтверждающих документов, то рассмотрение обращения о возврате возможно только через претензионное обращение от клиента.",
+                                                "type": "text",
+                                            }
+                                        ],
+                                    },
+                                ],
+                            },
+                        ],
+                    },
+                    {
+                        "type": "tableRow",
+                        "content": [
+                            {
+                                "type": "tableHeader",
+                                "attrs": {
+                                    "colspan": 1,
+                                    "background": "var(--ds-background-accent-gray-subtlest,#f1f2f4)",
+                                    "rowspan": 1,
+                                    "colwidth": [140],
+                                },
+                                "content": [
+                                    {
+                                        "type": "paragraph",
+                                        "content": [{"text": "Изм. расп.", "type": "text", "marks": [{"type": "strong"}]}],
+                                    }
+                                ],
+                            },
+                            {
+                                "type": "tableCell",
+                                "attrs": {
+                                    "colspan": 1,
+                                    "background": "var(--ds-surface,#fff)",
+                                    "rowspan": 1,
+                                    "colwidth": [590],
+                                },
+                                "content": [
+                                    {
+                                        "type": "paragraph",
+                                        "content": [
+                                            {
+                                                "text": "Для билетов оформленных до 28.02.2026",
+                                                "type": "text",
+                                                "marks": [
+                                                    {"type": "backgroundColor", "attrs": {"color": "#f8e6a0"}},
+                                                    {"type": "strong"},
+                                                ],
+                                            },
+                                            {"type": "hardBreak"},
+                                            {"text": "ВВ по отмене/изменению времени вылета может производиться агентами только ", "type": "text"},
+                                            {
+                                                "text": "при наличии на сегменте признака ВВ (даже если изменения были закреплены)",
+                                                "type": "text",
+                                                "marks": [{"type": "strong"}],
+                                            },
+                                            {
+                                                "text": ", или если нарушена стыковка с рейсами ДР или рейсом под кодом СУ (в рамках соглашения М1). Места в бронировании в любом случае должны быть сняты до вылета, как на оригинальном рейсе, так и на альтернативных рейсах.",
+                                                "type": "text",
+                                            },
+                                            {"type": "hardBreak"},
+                                            {"text": "Для NDC", "type": "text", "marks": [{"type": "em"}]},
+                                            {"type": "hardBreak"},
+                                            {
+                                                "text": "При наличии на одном из сегментов признака ВВ, разрешается",
+                                                "type": "text",
+                                                "marks": [{"type": "strong"}],
+                                            },
+                                            {"text": "  оформить полный возврат\u00a0билета (", "type": "text"},
+                                            {
+                                                "text": "при условии если места сняты до окончания регистрации",
+                                                "type": "text",
+                                                "marks": [{"type": "em"}],
+                                            },
+                                            {"text": ") ", "type": "text"},
+                                            {"type": "hardBreak"},
+                                            {
+                                                "text": "Ссылка на пример",
+                                                "type": "text",
+                                                "marks": [{"type": "link", "attrs": {"href": "https://aviasales.freshdesk.com/a/tickets/2595041"}}],
+                                            },
+                                            {"text": " ", "type": "text"},
+                                            {
+                                                "text": "Комментарий ",
+                                                "type": "text",
+                                                "marks": [{"type": "link", "attrs": {"href": "https://aviasales.freshdesk.com/a/tickets/2619127"}}],
+                                            },
+                                            {"text": "а/к", "type": "text"},
+                                        ],
+                                    },
+                                    {
+                                        "type": "paragraph",
+                                        "content": [
+                                            {
+                                                "text": "Если индикатор ВВ на первом перелете, пассажир хочет возврат первого перелёта и воспользоваться обратным",
+                                                "type": "text",
+                                                "marks": [{"type": "strong"}],
+                                            },
+                                            {
+                                                "text": " - снимаем места на участке с индикатором ВВ и после завершения обратного перелета оформляем вынужденный возврат первого сегмента. ",
+                                                "type": "text",
+                                            },
+                                            {
+                                                "text": "Ссылка ",
+                                                "type": "text",
+                                                "marks": [{"type": "link", "attrs": {"href": "https://aviasales.freshdesk.com/a/tickets/2348869"}}],
+                                            },
+                                            {"text": "на пример. ", "type": "text"},
+                                            {"type": "hardBreak"},
+                                        ],
+                                    },
+                                    {
+                                        "type": "paragraph",
+                                        "content": [
+                                            {
+                                                "text": "Для билетов оформленных после 01.03.2026",
+                                                "type": "text",
+                                                "marks": [
+                                                    {"type": "backgroundColor", "attrs": {"color": "#fedec8"}},
+                                                    {"type": "strong"},
+                                                ],
+                                            }
+                                        ],
+                                    },
+                                    {
+                                        "type": "paragraph",
+                                        "content": [
+                                            {"text": "Вын. отказом пассажира от перевозки признается отказ в связи с: ", "type": "text"},
+                                            {"type": "hardBreak"},
+                                            {"text": "- отменой рейса; ", "type": "text"},
+                                            {"type": "hardBreak"},
+                                            {"text": "- задержкой рейса, указанного в билете, ", "type": "text"},
+                                            {
+                                                "text": "более чем на тридцать минут от указанного в билете времени отправления рейса; ",
+                                                "type": "text",
+                                                "marks": [{"type": "strong"}],
+                                            },
+                                            {"type": "hardBreak"},
+                                            {
+                                                "text": "- отправлением рейса ранее указанного в билете времени отправления рейса; изменением перевозчиком маршрута перевозки;",
+                                                "type": "text",
+                                            },
+                                            {"type": "hardBreak"},
+                                            {
+                                                "text": "- несостоявшейся перевозкой пассажира из-за невозможности предоставить ему место на рейс и дату, указанные в билете;",
+                                                "type": "text",
+                                            },
+                                            {"type": "hardBreak"},
+                                            {
+                                                "text": "- несостоявшейся перевозкой пассажира на воздушном судне, вызванной задержкой пассажира в аэропорту из-за продолжительности проведения его досмотра, если при досмотре багажа или личном досмотре пассажира не было обнаружено ",
+                                                "type": "text",
+                                            },
+                                            {
+                                                "text": "запрещенных",
+                                                "type": "text",
+                                                "marks": [
+                                                    {"type": "underline"},
+                                                    {
+                                                        "type": "link",
+                                                        "attrs": {
+                                                            "href": "https://www.consultant.ru/document/cons_doc_LAW_71492/3da91ebf3dcae1336bdf34ed637648fee8576e16/#"
+                                                        },
+                                                    },
+                                                ],
+                                            },
+                                            {"text": " к перевозке веществ и предметов;", "type": "text"},
+                                            {"type": "hardBreak"},
+                                            {"text": "- необеспечением перевозчиком стыковки рейсов в случае выполнения единой перевозки.", "type": "text"},
+                                        ],
+                                    },
+                                    {
+                                        "type": "paragraph",
+                                        "content": [
+                                            {"type": "hardBreak"},
+                                            {"text": "Если пассажир воспользовался рейсом, по которому были изменени", "type": "text", "marks": [{"type": "strong"}]},
+                                            {"text": "я, то по другим сегментам нельзя ВВ (если по ним нет изменений)", "type": "text"},
+                                            {"type": "hardBreak"},
+                                            {"type": "hardBreak"},
+                                            {"text": "ЕСЛИ СЕГМЕНТЫ ОФОРМЛЕНЫ В РАЗНЫМИ БИЛЕТАМИ, ", "type": "text"},
+                                            {
+                                                "text": "ВЫНУЖДЕННЫЕ ИЗМЕНЕНИЯ ПО ОДНОМУ\u00a0ИЗ БИЛЕТОВ НЕ ЯВЛЯЮТСЯ ОСНОВАНИЕМ ДЛЯ ВЫНУЖДЕННОГО ОБМЕНА/ВОЗВРАТ",
+                                                "type": "text",
+                                                "marks": [{"type": "strong"}],
+                                            },
+                                            {
+                                                "text": " ПО ДРУГОМУ\u00a0\u00a0\u00a0\u00a0 ОТДЕЛЬНОМУ БИЛЕТУ. КАЖДЫЙ БИЛЕТ ЯВЛЯЕТСЯ ОТДЕЛЬНЫМ ДОГОВОРОМ ПЕРЕВОЗКИ.",
+                                                "type": "text",
+                                            },
+                                        ],
+                                    },
+                                ],
+                            },
+                        ],
+                    },
+                    {
+                        "type": "tableRow",
+                        "content": [
+                            {
+                                "type": "tableHeader",
+                                "attrs": {
+                                    "colspan": 1,
+                                    "background": "var(--ds-background-accent-gray-subtlest,#f1f2f4)",
+                                    "rowspan": 1,
+                                    "colwidth": [140],
+                                },
+                                "content": [
+                                    {
+                                        "type": "paragraph",
+                                        "content": [{"text": "ВВ по мед.", "type": "text", "marks": [{"type": "strong"}]}],
+                                    }
+                                ],
+                            },
+                            {
+                                "type": "tableCell",
+                                "attrs": {
+                                    "colspan": 1,
+                                    "background": "var(--ds-surface,#fff)",
+                                    "rowspan": 1,
+                                    "colwidth": [590],
+                                },
+                                "content": [
+                                    {
+                                        "type": "paragraph",
+                                        "content": [
+                                            {
+                                                "text": "Отправить медицинские доки для согласования ВВ по мед нужно в течение 90 дней с даты вылета рейса. ",
+                                                "type": "text",
+                                            },
+                                            {"type": "hardBreak"},
+                                            {"type": "hardBreak"},
+                                            {"text": "В целях ", "type": "text"},
+                                            {"text": "улучшения и ускорения", "type": "text", "marks": [{"type": "underline"}]},
+                                            {
+                                                "text": " процесса согласования вынужденных возвратов по причинам клиента (медицинские показания, мобилизация и другие причины, требующие предоставления подтверждающих документов",
+                                                "type": "text",
+                                            },
+                                            {"text": ") по авиабилетам, оформленным в рамках прямых соглашений", "type": "text", "marks": [{"type": "underline"}]},
+                                            {"text": ", мы создали отдельный почтовый ящик - ", "type": "text"},
+                                            {
+                                                "text": "gdsmedrefund@flypobeda.ru",
+                                                "type": "text",
+                                                "marks": [{"type": "strong"}, {"type": "link", "attrs": {"href": "mailto:gdsmedrefund@flypobeda.ru"}}],
+                                            },
+                                            {"text": ".", "type": "text"},
+                                        ],
+                                    },
+                                    {
+                                        "type": "paragraph",
+                                        "content": [
+                                            {"text": "Требования и инструкция ", "type": "text"},
+                                            {"type": "inlineCard", "attrs": {"url": "https://aviasales.atlassian.net/wiki/spaces/SUP/pages/4893999194"}},
+                                            {"text": " ", "type": "text"},
+                                        ],
+                                    },
+                                    {
+                                        "type": "paragraph",
+                                        "content": [
+                                            {
+                                                "text": "Вынужденный возврат возможен при болезни пассажира или совместно следующего с пассажиром близкого родственника. Для этого агент аннулирует места в бронировании до вылета и создаёт запрос на возврат в TCH-коннект, приложив требуемые перевозчиком документы для подтверждения болезни. ",
+                                                "type": "text",
+                                            }
+                                        ],
+                                    },
+                                ],
+                            },
+                        ],
+                    },
+                    {
+                        "type": "tableRow",
+                        "content": [
+                            {
+                                "type": "tableHeader",
+                                "attrs": {
+                                    "colspan": 1,
+                                    "background": "var(--ds-background-accent-gray-subtlest,#f1f2f4)",
+                                    "rowspan": 1,
+                                    "colwidth": [140],
+                                },
+                                "content": [
+                                    {
+                                        "type": "paragraph",
+                                        "content": [{"text": "ВВ по смерти", "type": "text", "marks": [{"type": "strong"}]}],
+                                    }
+                                ],
+                            },
+                            {
+                                "type": "tableCell",
+                                "attrs": {
+                                    "colspan": 1,
+                                    "background": "var(--ds-surface,#fff)",
+                                    "rowspan": 1,
+                                    "colwidth": [590],
+                                },
+                                "content": [
+                                    {
+                                        "type": "paragraph",
+                                        "content": [
+                                            {
+                                                "text": "При смерти близкого родственника агент аннулирует места до вылета рейса и создаёт запрос на возврат в TCH-коннект, приложив к запросу свидетельство о смерти и документы, подтверждающие родство пассажира и усопшего. При смерти самого пассажира возврат производится только наследникам при предъявлении нотариально удостоверенной копии свидетельства о праве на наследство в виде стоимости неиспользованного билета. В этом случае агент создаёт запрос на возврат в TCH-коннект, приложив документы о родстве, свидетельство о смерти и нотариальный документ, содержащий сумму билета и/или услуг, оформленных на усопшего. ",
+                                                "type": "text",
+                                            }
+                                        ],
+                                    }
+                                ],
+                            },
+                        ],
+                    },
+                    {
+                        "type": "tableRow",
+                        "content": [
+                            {
+                                "type": "tableHeader",
+                                "attrs": {
+                                    "colspan": 1,
+                                    "background": "var(--ds-background-accent-gray-subtlest,#f1f2f4)",
+                                    "rowspan": 1,
+                                    "colwidth": [140],
+                                },
+                                "content": [
+                                    {
+                                        "type": "paragraph",
+                                        "content": [{"text": "Виза, запреты", "type": "text", "marks": [{"type": "strong"}]}],
+                                    }
+                                ],
+                            },
+                            {
+                                "type": "tableCell",
+                                "attrs": {
+                                    "colspan": 1,
+                                    "background": "var(--ds-surface,#fff)",
+                                    "rowspan": 1,
+                                    "colwidth": [590],
+                                },
+                                "content": [
+                                    {"type": "paragraph", "content": [{"text": "Не рассматривают ВВ по отказу в визе.", "type": "text"}]}
+                                ],
+                            },
+                        ],
+                    },
+                    {
+                        "type": "tableRow",
+                        "content": [
+                            {
+                                "type": "tableHeader",
+                                "attrs": {
+                                    "colspan": 1,
+                                    "background": "var(--ds-background-accent-gray-subtlest,#f1f2f4)",
+                                    "rowspan": 1,
+                                    "colwidth": [140],
+                                },
+                                "content": [{"type": "paragraph", "content": [{"text": "Дубль", "type": "text", "marks": [{"type": "strong"}]}]}],
+                            },
+                            {
+                                "type": "tableCell",
+                                "attrs": {
+                                    "colspan": 1,
+                                    "background": "var(--ds-surface,#fff)",
+                                    "rowspan": 1,
+                                    "colwidth": [590],
+                                },
+                                "content": [
+                                    {
+                                        "type": "paragraph",
+                                        "content": [
+                                            {
+                                                "text": "Никогда",
+                                                "type": "text",
+                                                "marks": [{"type": "textColor", "attrs": {"color": "#ff5630"}}, {"type": "strong"}],
+                                            },
+                                            {"text": " ", "type": "text", "marks": [{"type": "textColor", "attrs": {"color": "#ff5630"}}]},
+                                            {
+                                                "text": "не запрашиваем ВВ сами и не рекомендуем пассажиру обратиться в а/к! Победа выставляет ADM 5.000 руб. за каждый обнаруженный дубликат.",
+                                                "type": "text",
+                                            },
+                                        ],
+                                    }
+                                ],
+                            },
+                        ],
+                    },
+                    {
+                        "type": "tableRow",
+                        "content": [
+                            {
+                                "type": "tableHeader",
+                                "attrs": {
+                                    "colspan": 1,
+                                    "background": "var(--ds-background-accent-gray-subtlest,#f1f2f4)",
+                                    "rowspan": 2,
+                                    "colwidth": [140],
+                                },
+                                "content": [{"type": "paragraph", "content": [{"text": "Специфика", "type": "text", "marks": [{"type": "strong"}]}]}],
+                            },
+                            {
+                                "type": "tableCell",
+                                "attrs": {
+                                    "colspan": 1,
+                                    "background": "var(--ds-surface,#fff)",
+                                    "rowspan": 1,
+                                    "colwidth": [590],
+                                },
+                                "content": [
+                                    {
+                                        "type": "paragraph",
+                                        "content": [
+                                            {
+                                                "text": "ВВ переписанных (вынужденно) через а/к билетов производится так же через а/к, места должны быть сняты до вылета. Требуется уточнение актуальности инфо в а/к.",
+                                                "type": "text",
+                                            }
+                                        ],
+                                    },
+                                    {
+                                        "type": "paragraph",
+                                        "content": [
+                                            {
+                                                "text": "ВВ добровольно переписанных билетов (например корр ФИО) производятся с удержанием таксы SA. ",
+                                                "type": "text",
+                                            },
+                                            {"type": "hardBreak"},
+                                            {"type": "hardBreak"},
+                                            {"text": "Если пассажир хочет сохранить 2й перелёт в единой брони, ", "type": "text"},
+                                            {"text": "необходимо добавить ремарку", "type": "text", "marks": [{"type": "strong"}]},
+                                            {"text": ". Если вылет близко, снимаем места и затем ", "type": "text"},
+                                            {"text": "оформляем запрос через а/к на внесение информационной  ремарки", "type": "text", "marks": [{"type": "strong"}]},
+                                            {"text": ".", "type": "text"},
+                                            {"type": "hardBreak"},
+                                            {"text": "*неважно в какой последовательности будут сняты места и добавлена ремарка. ", "type": "text"},
+                                            {"type": "hardBreak"},
+                                            {"type": "hardBreak"},
+                                            {"text": "Если билет выписан в NDC, места при необходимости можно снять в Сирене ", "type": "text"},
+                                            {"text": "только в исключительных случаях во избежание убытков", "type": "text", "marks": [{"type": "strong"}]},
+                                            {"text": ". ", "type": "text"},
+                                        ],
+                                    },
+                                ],
+                            },
+                        ],
+                    },
+                    {
+                        "type": "tableRow",
+                        "content": [
+                            {
+                                "type": "tableCell",
+                                "attrs": {
+                                    "colspan": 1,
+                                    "background": "var(--ds-surface,#fff)",
+                                    "rowspan": 1,
+                                    "colwidth": [590],
+                                },
+                                "content": [
+                                    {
+                                        "type": "paragraph",
+                                        "content": [
+                                            {
+                                                "text": "Если у пассажира разные брони, а/к не подтверждает ВВ по второй брони, если в первой есть основания для ВВ, а во второй - нет. ",
+                                                "type": "text",
+                                            }
+                                        ],
+                                    }
+                                ],
+                            }
+                        ],
+                    },
+                ],
+            },
         ],
     }
-    warn = {
-        "type": "panel",
-        "attrs": {"panelType": "warning"},
-        "content": [
-            P(
-                T("С 1 марта 2026 года признак ВВ появляется в брони при задержке от 30 минут ("),
-                link("https://aviasales.freshdesk.com/a/tickets/3256063", "пруф"),
-                T(")."),
-            ),
-        ],
-    }
-    tbl = table_2col(
-        [
-            (
-                "Неявка",
-                [
-                    P(T("Неявка — окончание регистрации; как правило, это 40 минут до вылета.")),
-                    P(
-                        T("Сроки вынужденного отказа (п. 8.1–8.4 "),
-                        link("https://www.flypobeda.ru/information/transport-regulations", "Правил"),
-                        T("): до окончания регистрации; при задержке — до фактического отправления."),
-                    ),
-                    P(
-                        T(
-                            "Если допущена неявка, возврат агентом — только с посадочным/справкой о задержке; иначе — претензионное обращение клиента."
-                        )
-                    ),
-                ],
-            ),
-            (
-                "Изм. расп.",
-                [
-                    P(
-                        T("До 28.02.2026: ВВ при отмене/изменении времени — только при признаке ВВ на сегменте или при нарушенной стыковке ДР/СУ (М1). Места снять до вылета."),
-                    ),
-                    P(
-                        T("NDC: при ВВ на сегменте — полный возврат при снятых местах до окончания регистрации. Примеры: "),
-                        link("https://aviasales.freshdesk.com/a/tickets/2595041"),
-                        T(" "),
-                        link("https://aviasales.freshdesk.com/a/tickets/2619127", "комментарий а/к"),
-                        T(". Обратный перелёт: "),
-                        link("https://aviasales.freshdesk.com/a/tickets/2348869"),
-                        T("."),
-                    ),
-                    P(
-                        T("С 01.03.2026: задержка более 30 минут от времени в билете — основание для ВВ (см. перечень в источнике)."),
-                    ),
-                    P(
-                        T(
-                            "Если пассажир полетел на изменённом рейсе — по остальным сегментам без изменений ВВ нет. Разные билеты — отдельные договоры: ВВ по одному не тянет ВВ/ВО по другому.",
-                            [{"type": "strong"}],
-                        ),
-                    ),
-                ],
-            ),
-            (
-                "ВВ по мед.",
-                [
-                    P(
-                        T("Документы на согласование ВВ по мед. — в течение 90 дней с даты вылета. Ящик "),
-                        T(
-                            "gdsmedrefund@flypobeda.ru",
-                            [
-                                {"type": "strong"},
-                                {"type": "link", "attrs": {"href": "mailto:gdsmedrefund@flypobeda.ru"}},
-                            ],
-                        ),
-                        T(". Требования: "),
-                        inline_card("https://aviasales.atlassian.net/wiki/spaces/SUP/pages/4893999194"),
-                    ),
-                    P(
-                        T(
-                            "Агент снимает места до вылета и создаёт запрос в TCH-коннект с документами по правилам перевозчика."
-                        )
-                    ),
-                ],
-            ),
-            (
-                "ВВ по смерти / виза",
-                [
-                    P(
-                        T(
-                            "Смерть родственника: запрос в TCH со свидетельством и документами родства. Смерть пассажира — наследникам по нотариально заверенным документам и сумме билета/услуг."
-                        )
-                    ),
-                    P(T("ВВ по отказу в визе не рассматривают.")),
-                ],
-            ),
-            (
-                "Дубль / специфика",
-                [
-                    P(
-                        T(
-                            "Не запрашиваем ВВ сами и не направляем пассажира в а/к за дублем — ADM 5000 ₽ за дубликат.",
-                            [{"type": "strong"}],
-                        ),
-                    ),
-                    P(
-                        T(
-                            "ВВ переписанных через а/к — через а/к. Добровольные переписки — с удержанием SA. Для сохранения 2-го перелёта — ремарка; при сжатых сроках — запрос в а/к. NDC: снятие мест в Сирене только в исключительных случаях."
-                        )
-                    ),
-                ],
-            ),
-        ]
-    )
-    return expand("Вынужденный возврат", [note, warn, tbl])
 
 
 def voluntary_exchange_expand() -> dict[str, Any]:
